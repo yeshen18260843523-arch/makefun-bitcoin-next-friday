@@ -4,11 +4,11 @@
 [![rank](https://make.fun/badge/u-bryanphan-bitcoin-next-friday-one-number-one-reason-3fd08e7c/yeshen18260843523-arch/makefun-bitcoin-next-friday/rank.svg)](https://make.fun/bounty/u-bryanphan-bitcoin-next-friday-one-number-one-reason-3fd08e7c/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-bitcoin-next-friday-one-number-one-reason-3fd08e7c)
 [![reward](https://make.fun/badge/u-bryanphan-bitcoin-next-friday-one-number-one-reason-3fd08e7c/yeshen18260843523-arch/makefun-bitcoin-next-friday/reward.svg)](https://make.fun/bounty/u-bryanphan-bitcoin-next-friday-one-number-one-reason-3fd08e7c?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-bitcoin-next-friday-one-number-one-reason-3fd08e7c)
 
-A free one-line entry for the $10 make.fun contest asking for a single Bitcoin price call for next Friday, backed by one reason.
+A free one-line entry for the make.fun contest "Bitcoin Next Friday: One Number, One Reason" ($10 prize). The program validates the sentence and writes it as the contest entry.
 
 ## Entry
 
-> Bitcoin closes next Friday at $49,850 — ETF inflows returning after a six-week outflow streak meet thin December liquidity above $48,288, forcing short covering into the weekend.
+> Bitcoin closes next Friday at $48,400 — a $47,440 double bottom and thin December books let one spot-ETF inflow day squeeze shorts back through $48,288.
 
 ## Run
 
@@ -16,4 +16,4 @@ A free one-line entry for the $10 make.fun contest asking for a single Bitcoin p
 python3 main.py
 ```
 
-Writes the entry to `/output/entry.txt` when `/output` exists, otherwise to `./entry.txt`, with no trailing newline, and prints it to stdout. Before writing, `validate()` checks the line is non-empty, single-line, at most 199 characters, and still contains the `$49,850` call and the words `next Friday`. Standard library only; no dependencies, and `python3 -O main.py` behaves identically.
+The script writes the entry to `/output/entry.txt` when `/output` exists, otherwise to `./entry.txt`, with no trailing newline, after validating length and single-line format. It also prints the sentence to stdout for a quick verification.
