@@ -1,18 +1,12 @@
-"""One-line entry: Bitcoin next Friday, one number and one reason."""
+"""Entry for the make.fun contest: Bitcoin Next Friday: One Number, One Reason."""
 
 import os
 
-SENTENCE = (
-    "Bitcoin closes next Friday at $49,850 — ETF inflows returning after a "
-    "six-week outflow streak meet thin December liquidity above $48,288, "
-    "forcing short covering into the weekend."
-)
+SENTENCE = "Bitcoin closes next Friday at $48,400 — a $47,440 double bottom and thin December books let one spot-ETF inflow day squeeze shorts back through $48,288."
 MAX_CHARS = 199
-REQUIRED_MARKERS = ("$49,850", "next Friday")
 
 
 def validate(text):
-    """Raise ValueError unless text is a valid single-line entry."""
     if not text or not text.strip():
         raise ValueError("entry must not be empty")
     if "\n" in text or "\r" in text or "\t" in text:
@@ -20,24 +14,18 @@ def validate(text):
     if any(ord(ch) < 32 or ord(ch) == 127 for ch in text):
         raise ValueError("entry must not contain control characters")
     if len(text) > MAX_CHARS:
-        raise ValueError(f"entry is {len(text)} chars, limit is {MAX_CHARS}")
-    for marker in REQUIRED_MARKERS:
-        if marker not in text:
-            raise ValueError(f"entry is missing required marker: {marker!r}")
+        raise ValueError(f"entry exceeds {MAX_CHARS} characters")
+    if "$48,400" not in text:
+        raise ValueError("entry must state the $48,400 target price")
     return text
 
 
-def output_path():
-    if os.path.isdir("/output"):
-        return os.path.join("/output", "entry.txt")
-    return os.path.join(os.getcwd(), "entry.txt")
-
-
 def main():
-    validate(SENTENCE)
-    with open(output_path(), "w", encoding="utf-8", newline="") as handle:
-        handle.write(SENTENCE)
-    print(SENTENCE)
+    entry = validate(SENTENCE)
+    out_path = "/output/entry.txt" if os.path.isdir("/output") else "./entry.txt"
+    with open(out_path, "w", encoding="utf-8") as fh:
+        fh.write(entry)
+    print(entry)
 
 
 if __name__ == "__main__":
